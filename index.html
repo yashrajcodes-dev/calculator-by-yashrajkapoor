@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator by Yash</title>
+    <link rel="icon" type="image/png" href="https://www.google.com/favicon.ico">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app" aria-label="Calculator">
+        <div class="mode-tabs" role="tablist" aria-label="Calculator modes">
+            <button class="tab active" type="button" data-tab="standard">Standard</button>
+            <button class="tab" type="button" data-tab="engineering">Engineering</button>
+            <button class="tab" type="button" data-tab="currency">Currency</button>
+            <button class="tab" type="button" data-tab="customize">Colors</button>
+        </div>
+
+        <section class="panel active" id="standard">
+            <input class="display" id="display" type="text" value="0" aria-label="Calculator display" readonly>
+
+            <div class="buttons">
+                <button class="utility" type="button" data-action="clear">AC</button>
+                <button class="utility" type="button" data-action="backspace">DEL</button>
+                <button class="operator" type="button" data-action="percent">%</button>
+                <button class="operator" type="button" data-value="/">/</button>
+
+                <button type="button" data-value="7">7</button>
+                <button type="button" data-value="8">8</button>
+                <button type="button" data-value="9">9</button>
+                <button class="operator" type="button" data-value="*">*</button>
+
+                <button type="button" data-value="4">4</button>
+                <button type="button" data-value="5">5</button>
+                <button type="button" data-value="6">6</button>
+                <button class="operator" type="button" data-value="-">-</button>
+
+                <button type="button" data-value="1">1</button>
+                <button type="button" data-value="2">2</button>
+                <button type="button" data-value="3">3</button>
+                <button class="operator" type="button" data-value="+">+</button>
+
+                <button class="zero" type="button" data-value="0">0</button>
+                <button type="button" data-value=".">.</button>
+                <button class="equals" type="button" data-action="calculate">=</button>
+            </div>
+        </section>
+
+        <section class="panel" id="engineering">
+            <input class="display" id="engineeringDisplay" type="text" value="0" aria-label="Engineering calculator display" readonly>
+
+            <div class="buttons engineering-grid">
+                <button class="utility" type="button" data-eng-action="clear">AC</button>
+                <button class="utility" type="button" data-eng-action="backspace">DEL</button>
+                <button class="operator" type="button" data-eng-action="square">x2</button>
+                <button class="operator" type="button" data-eng-action="sqrt">sqrt</button>
+                <button class="operator" type="button" data-eng-action="power">x^y</button>
+
+                <button class="operator" type="button" data-eng-action="sin">sin</button>
+                <button class="operator" type="button" data-eng-action="cos">cos</button>
+                <button class="operator" type="button" data-eng-action="tan">tan</button>
+                <button class="operator" type="button" data-eng-action="log">log</button>
+                <button class="operator" type="button" data-eng-action="ln">ln</button>
+
+                <button type="button" data-eng-value="7">7</button>
+                <button type="button" data-eng-value="8">8</button>
+                <button type="button" data-eng-value="9">9</button>
+                <button class="operator" type="button" data-eng-value="/">/</button>
+                <button class="operator" type="button" data-eng-action="pi">pi</button>
+
+                <button type="button" data-eng-value="4">4</button>
+                <button type="button" data-eng-value="5">5</button>
+                <button type="button" data-eng-value="6">6</button>
+                <button class="operator" type="button" data-eng-value="*">*</button>
+                <button class="operator" type="button" data-eng-action="e">e</button>
+
+                <button type="button" data-eng-value="1">1</button>
+                <button type="button" data-eng-value="2">2</button>
+                <button type="button" data-eng-value="3">3</button>
+                <button class="operator" type="button" data-eng-value="-">-</button>
+                <button class="operator" type="button" data-eng-action="percent">%</button>
+
+                <button class="zero" type="button" data-eng-value="0">0</button>
+                <button type="button" data-eng-value=".">.</button>
+                <button class="operator" type="button" data-eng-value="+">+</button>
+                <button class="equals" type="button" data-eng-action="calculate">=</button>
+            </div>
+        </section>
+
+        <section class="panel" id="currency">
+            <div class="converter">
+                <label>
+                    Amount
+                    <input id="amount" type="number" min="0" step="0.01" value="1">
+                </label>
+
+                <div class="currency-row">
+                    <label>
+                        From
+                        <select id="fromCurrency"></select>
+                    </label>
+                    <button class="swap" id="swapCurrencies" type="button" aria-label="Swap currencies">Swap</button>
+                    <label>
+                        To
+                        <select id="toCurrency"></select>
+                    </label>
+                </div>
+
+                <button class="convert" id="convertCurrency" type="button">Convert</button>
+                <p class="currency-result" id="currencyResult">Choose currencies and convert.</p>
+                <p class="currency-note" id="currencyNote">Live daily rates load from Frankfurter when you press Convert.</p>
+            </div>
+        </section>
+
+        <section class="panel" id="customize">
+            <div class="customizer">
+                <label>
+                    Background
+                    <input class="color-input" type="color" data-theme-color="--page-bg" value="#e8edf3">
+                </label>
+                <label>
+                    Calculator
+                    <input class="color-input" type="color" data-theme-color="--app-bg" value="#1f2933">
+                </label>
+                <label>
+                    Number Buttons
+                    <input class="color-input" type="color" data-theme-color="--button-bg" value="#f8fafc">
+                </label>
+                <label>
+                    Operators
+                    <input class="color-input" type="color" data-theme-color="--operator-bg" value="#f59e0b">
+                </label>
+                <label>
+                    Equal Button
+                    <input class="color-input" type="color" data-theme-color="--success-bg" value="#22c55e">
+                </label>
+                <button class="utility reset-colors" id="resetColors" type="button">Reset Colors</button>
+            </div>
+        </section>
+
+        <section class="history" aria-label="Calculation history">
+            <div class="history-header">
+                <h2>History</h2>
+                <button class="clear-history" id="clearHistory" type="button">Clear</button>
+            </div>
+            <ul id="historyList" class="history-list">
+                <li class="empty-history">No calculations yet.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const operators = ["+", "-", "*", "/", "^"];
+        const historyList = document.getElementById("historyList");
+        const clearHistoryButton = document.getElementById("clearHistory");
+        const colorInputs = document.querySelectorAll(".color-input");
+        const resetColorsButton = document.getElementById("resetColors");
+        const defaultTheme = {
+            "--page-bg": "#e8edf3",
+            "--app-bg": "#1f2933",
+            "--button-bg": "#f8fafc",
+            "--operator-bg": "#f59e0b",
+            "--success-bg": "#22c55e"
+        };
+        let calculationHistory = JSON.parse(localStorage.getItem("calculationHistory") || "[]");
+
+        function saveHistory() {
+            localStorage.setItem("calculationHistory", JSON.stringify(calculationHistory));
+        }
+
+        function renderHistory() {
+            historyList.innerHTML = "";
+
+            if (calculationHistory.length === 0) {
+                const emptyItem = document.createElement("li");
+                emptyItem.className = "empty-history";
+                emptyItem.textContent = "No calculations yet.";
+                historyList.appendChild(emptyItem);
+                return;
+            }
+
+            calculationHistory.forEach((item) => {
+                const historyItem = document.createElement("li");
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "history-item";
+                button.dataset.result = item.result;
+                button.innerHTML = `<span>${item.expression}</span><strong>${item.result}</strong>`;
+                historyItem.appendChild(button);
+                historyList.appendChild(historyItem);
+            });
+        }
+
+        function addHistory(expression, result) {
+            if (!expression || result === "Error") {
+                return;
+            }
+
+            calculationHistory.unshift({ expression, result });
+            calculationHistory = calculationHistory.slice(0, 8);
+            saveHistory();
+            renderHistory();
+        }
+
+        function applyTheme(colors) {
+            Object.entries(colors).forEach(([property, value]) => {
+                document.documentElement.style.setProperty(property, value);
+                const input = document.querySelector(`[data-theme-color="${property}"]`);
+                if (input) {
+                    input.value = value;
+                }
+            });
+        }
+
+        function saveTheme() {
+            const colors = {};
+            colorInputs.forEach((input) => {
+                colors[input.dataset.themeColor] = input.value;
+            });
+            localStorage.setItem("calculatorTheme", JSON.stringify(colors));
+        }
+
+        function setupCalculator(config) {
+            const display = document.getElementById(config.displayId);
+            const container = document.getElementById(config.containerId);
+            let powerMode = false;
+
+            function updateDisplay(value) {
+                display.value = value || "0";
+            }
+
+            function addValue(value) {
+                const current = display.value;
+                const lastCharacter = current.slice(-1);
+
+                if (current === "Error") {
+                    updateDisplay(value);
+                    return;
+                }
+
+                if (current === "0" && value !== "." && !operators.includes(value)) {
+                    updateDisplay(value);
+                    return;
+                }
+
+                if (operators.includes(value) && operators.includes(lastCharacter)) {
+                    updateDisplay(current.slice(0, -1) + value);
+                    return;
+                }
+
+                if (value === ".") {
+                    const currentNumber = current.split(/[+\-*/^]/).pop();
+                    if (currentNumber.includes(".")) {
+                        return;
+                    }
+                }
+
+                updateDisplay(current + value);
+            }
+
+            function calculate() {
+                try {
+                    const originalExpression = display.value;
+                    if (operators.includes(display.value.slice(-1))) {
+                        updateDisplay(display.value.slice(0, -1));
+                        return;
+                    }
+
+                    const expression = display.value.replace(/\^/g, "**");
+                    const result = Function(`"use strict"; return (${expression})`)();
+                    const formattedResult = Number.isFinite(result) ? String(Number(result.toPrecision(12))) : "Error";
+                    updateDisplay(formattedResult);
+                    addHistory(`${config.name}: ${originalExpression}`, formattedResult);
+                } catch {
+                    updateDisplay("Error");
+                }
+            }
+
+            function backspace() {
+                if (display.value === "Error") {
+                    updateDisplay("0");
+                    return;
+                }
+
+                updateDisplay(display.value.slice(0, -1));
+            }
+
+            function applyToCurrentNumber(label, callback) {
+                const current = Number(display.value);
+                if (!Number.isFinite(current)) {
+                    updateDisplay("Error");
+                    return;
+                }
+
+                const result = callback(current);
+                const formattedResult = Number.isFinite(result) ? String(Number(result.toPrecision(12))) : "Error";
+                updateDisplay(formattedResult);
+                addHistory(`${config.name}: ${label}(${current})`, formattedResult);
+            }
+
+            function runAction(action) {
+                if (action === "clear") {
+                    powerMode = false;
+                    updateDisplay("0");
+                }
+
+                if (action === "backspace") {
+                    backspace();
+                }
+
+                if (action === "calculate") {
+                    calculate();
+                }
+
+                if (action === "percent") {
+                    applyToCurrentNumber("%", (number) => number / 100);
+                }
+
+                if (action === "square") {
+                    applyToCurrentNumber("square", (number) => number ** 2);
+                }
+
+                if (action === "sqrt") {
+                    applyToCurrentNumber("sqrt", (number) => Math.sqrt(number));
+                }
+
+                if (action === "sin") {
+                    applyToCurrentNumber("sin", (number) => Math.sin(number * Math.PI / 180));
+                }
+
+                if (action === "cos") {
+                    applyToCurrentNumber("cos", (number) => Math.cos(number * Math.PI / 180));
+                }
+
+                if (action === "tan") {
+                    applyToCurrentNumber("tan", (number) => Math.tan(number * Math.PI / 180));
+                }
+
+                if (action === "log") {
+                    applyToCurrentNumber("log", (number) => Math.log10(number));
+                }
+
+                if (action === "ln") {
+                    applyToCurrentNumber("ln", (number) => Math.log(number));
+                }
+
+                if (action === "pi") {
+                    updateDisplay(String(Number(Math.PI.toPrecision(12))));
+                }
+
+                if (action === "e") {
+                    updateDisplay(String(Number(Math.E.toPrecision(12))));
+                }
+
+                if (action === "power") {
+                    powerMode = true;
+                    addValue("^");
+                }
+            }
+
+            container.addEventListener("click", (event) => {
+                const button = event.target.closest("button");
+                if (!button) {
+                    return;
+                }
+
+                const value = button.dataset.value || button.dataset.engValue;
+                const action = button.dataset.action || button.dataset.engAction;
+
+                if (value) {
+                    powerMode = false;
+                    addValue(value);
+                }
+
+                if (action) {
+                    runAction(action);
+                }
+            });
+
+            return { addValue, calculate, backspace, updateDisplay };
+        }
+
+        const standardCalculator = setupCalculator({
+            displayId: "display",
+            containerId: "standard",
+            name: "Standard"
+        });
+
+        const engineeringCalculator = setupCalculator({
+            displayId: "engineeringDisplay",
+            containerId: "engineering",
+            name: "Engineering"
+        });
+
+        const tabs = document.querySelectorAll(".tab");
+        const panels = document.querySelectorAll(".panel");
+        let activeCalculator = standardCalculator;
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                tabs.forEach((item) => item.classList.remove("active"));
+                panels.forEach((panel) => panel.classList.remove("active"));
+
+                tab.classList.add("active");
+                document.getElementById(tab.dataset.tab).classList.add("active");
+                activeCalculator = tab.dataset.tab === "engineering" ? engineeringCalculator : standardCalculator;
+            });
+        });
+
+        historyList.addEventListener("click", (event) => {
+            const item = event.target.closest(".history-item");
+            if (!item) {
+                return;
+            }
+
+            activeCalculator.updateDisplay(item.dataset.result);
+        });
+
+        clearHistoryButton.addEventListener("click", () => {
+            calculationHistory = [];
+            saveHistory();
+            renderHistory();
+        });
+
+        colorInputs.forEach((input) => {
+            input.addEventListener("input", () => {
+                document.documentElement.style.setProperty(input.dataset.themeColor, input.value);
+                saveTheme();
+            });
+        });
+
+        resetColorsButton.addEventListener("click", () => {
+            localStorage.removeItem("calculatorTheme");
+            applyTheme(defaultTheme);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            const activePanel = document.querySelector(".panel.active");
+            if (activePanel.id === "currency") {
+                return;
+            }
+
+            if (/^[0-9+\-*/.]$/.test(event.key)) {
+                activeCalculator.addValue(event.key);
+            }
+
+            if (event.key === "%") {
+                activeCalculator.addValue("/100");
+            }
+
+            if (event.key === "Enter" || event.key === "=") {
+                event.preventDefault();
+                activeCalculator.calculate();
+            }
+
+            if (event.key === "Backspace") {
+                activeCalculator.backspace();
+            }
+
+            if (event.key === "Escape") {
+                activeCalculator.updateDisplay("0");
+            }
+        });
+
+        const currencies = ["USD", "EUR", "INR", "GBP", "JPY", "AUD", "CAD", "CHF", "CNY", "SGD"];
+        const amount = document.getElementById("amount");
+        const fromCurrency = document.getElementById("fromCurrency");
+        const toCurrency = document.getElementById("toCurrency");
+        const result = document.getElementById("currencyResult");
+        const note = document.getElementById("currencyNote");
+
+        currencies.forEach((currency) => {
+            fromCurrency.add(new Option(currency, currency));
+            toCurrency.add(new Option(currency, currency));
+        });
+
+        fromCurrency.value = "USD";
+        toCurrency.value = "INR";
+
+        document.getElementById("swapCurrencies").addEventListener("click", () => {
+            const oldFrom = fromCurrency.value;
+            fromCurrency.value = toCurrency.value;
+            toCurrency.value = oldFrom;
+        });
+
+        document.getElementById("convertCurrency").addEventListener("click", async () => {
+            const inputAmount = Number(amount.value);
+
+            if (!Number.isFinite(inputAmount) || inputAmount < 0) {
+                result.textContent = "Enter a valid amount.";
+                return;
+            }
+
+            if (fromCurrency.value === toCurrency.value) {
+                result.textContent = `${inputAmount} ${fromCurrency.value} = ${inputAmount} ${toCurrency.value}`;
+                note.textContent = "Same currency selected.";
+                return;
+            }
+
+            result.textContent = "Loading rate...";
+
+            try {
+                const response = await fetch(`https://api.frankfurter.dev/v2/rate/${fromCurrency.value}/${toCurrency.value}`);
+                if (!response.ok) {
+                    throw new Error("Rate request failed");
+                }
+
+                const data = await response.json();
+                const rate = data.rate;
+                const converted = inputAmount * rate;
+                result.textContent = `${inputAmount} ${fromCurrency.value} = ${converted.toFixed(2)} ${toCurrency.value}`;
+                note.textContent = `1 ${fromCurrency.value} = ${rate.toFixed(4)} ${toCurrency.value}`;
+            } catch {
+                result.textContent = "Could not load the exchange rate.";
+                note.textContent = "Check your internet connection and try again.";
+            }
+        });
+
+        renderHistory();
+        applyTheme(JSON.parse(localStorage.getItem("calculatorTheme") || "null") || defaultTheme);
+    </script>
+</body>
+
+</html>
